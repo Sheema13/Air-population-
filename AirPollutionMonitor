@@ -1,0 +1,29 @@
+// Air Pollution Monitoring System Prototype
+const int sensorPin = A0;
+const int buzzer = 8;
+const int led = 13;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(buzzer, OUTPUT);
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  int airQuality = analogRead(sensorPin);
+
+  Serial.print("Air Quality Value: ");
+  Serial.println(airQuality);
+
+  if (airQuality > 400) {   // Threshold value
+    digitalWrite(led, HIGH);
+    digitalWrite(buzzer, HIGH);
+    Serial.println("Air Pollution Level: HIGH");
+  } else {
+    digitalWrite(led, LOW);
+    digitalWrite(buzzer, LOW);
+    Serial.println("Air Pollution Level: NORMAL");
+  }
+
+  delay(1000);
+}
